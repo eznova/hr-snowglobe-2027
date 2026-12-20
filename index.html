@@ -1,7 +1,7 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Что дальше? • HR 2027</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#fff4d9;background:radial-gradient(ellipse at center,#dd4434,#9f1024 52%,#510516);font:16px/1.45 system-ui;text-align:center}main{min-height:100svh;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:24px 12px;position:relative}small{letter-spacing:.23em;font-size:12px;color:#ffdc95}h1{font:normal clamp(38px,6vw,78px)/1 Georgia;margin:15px 0 8px;letter-spacing:-.04em}p{margin:0;text-wrap:balance}button,a{font:600 16px system-ui;cursor:pointer;border:none;background:#fff0cd;color:#840d1d;border-radius:40px;padding:15px 25px;text-decoration:none;display:inline-block}button:hover,a:hover{filter:brightness(1.09)}[hidden]{display:none!important}#orb{position:relative;width:min(96vw,62vh,550px);min-width:min(310px,94vw);padding:0;background:none;color:#fff5da}canvas{width:100%;display:block}#wish{position:absolute;inset:10% 15% 23%;display:grid;place-items:center;font:normal clamp(18px,min(5.1vw,3.35vh),30px)/1.22 Georgia;text-wrap:balance}#actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}#again,#save{background:#68071977;color:#fff2cf;border:1px solid #ffc881}#notice{font-size:13px;min-height:24px;margin-top:8px}#sky{position:fixed;inset:0;height:100%;pointer-events:none}
-</style><canvas id="sky"></canvas><main><small>✦　HR • НОВЫЙ ГОД　✦</small><h1>А что дальше?</h1><p id="hint">Встряхни снежный шар и загляни в 2027 год</p>
+*{box-sizing:border-box}body{margin:0;color:#fff4d9;background:radial-gradient(ellipse at center,#dd4434,#9f1024 52%,#510516);font:16px/1.45 system-ui;text-align:center}main{min-height:100svh;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:24px 12px;position:relative}small{max-width:94vw;text-wrap:balance;letter-spacing:.12em;font-size:12px;color:#ffdc95}h1{font:normal clamp(38px,6vw,78px)/1 Georgia;margin:15px 0 8px;letter-spacing:-.04em}p{margin:0;text-wrap:balance}button,a{font:600 16px system-ui;cursor:pointer;border:none;background:#fff0cd;color:#840d1d;border-radius:40px;padding:15px 25px;text-decoration:none;display:inline-block}button:hover,a:hover{filter:brightness(1.09)}[hidden]{display:none!important}#orb{position:relative;width:min(96vw,62vh,550px);min-width:min(310px,94vw);padding:0;background:none;color:#fff5da}canvas{width:100%;display:block}#wish{position:absolute;inset:10% 15% 23%;display:grid;place-items:center;font:normal clamp(18px,min(5.1vw,3.35vh),30px)/1.22 Georgia;text-wrap:balance}#actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}#again,#save{background:#68071977;color:#fff2cf;border:1px solid #ffc881}#notice{font-size:13px;min-height:24px;margin-top:8px}#sky{position:fixed;inset:0;height:100%;pointer-events:none}
+</style><canvas id="sky"></canvas><main><small>✦　Группа по сопровождению персонала • НОВЫЙ ГОД　✦</small><h1>А что дальше?</h1><p id="hint">Встряхни снежный шар и загляни в 2027 год</p>
 <button id="orb" aria-label="Встряхнуть шар"><canvas width="1100" height="1100" id="scene"></canvas><span id="wish" aria-live="polite"></span></button>
 <button id="go">✧　Встряхнуть шар</button><div id="actions" hidden><button id="copy">Скопировать картинку</button><a id="save" download="HR-2027.png">Скачать PNG</a><button id="again">Ещё раз</button></div><p id="notice" role="status"></p></main>
 <script>
@@ -32,7 +32,69 @@ c.beginPath();c.arc(250,229,190,3.53,4.27);c.strokeStyle='#fff6e575';c.lineWidth
 poly('#640b19',110,400,390,400,415,460,85,460);for(let [x,y,w,h] of [[99,395,302,13],[79,452,342,17],[91,445,318,3]]){c.beginPath();c.roundRect(x,y,w,h,7);c.fillStyle=gold;c.fill()}
 c.fillStyle='#ffe4a3';c.font='24px Georgia';c.textAlign='center';c.fillText('✦   2 0 2 7   ✦',250,436);c.textAlign='left'}
 function loop(){t+=busy?16:1;draw();if(!reduce)requestAnimationFrame(loop)}loop();
-const wishes=["В январе ты услышишь «Я уже поговорил с командой» и на секунду потеряешь дар речи.","Твой любимый вопрос начнут задавать на встречах, куда тебя даже не звали.","В календаре появится свободная пятница. И останется свободной.","Однажды «есть минутка?» и правда займёт минутку. А потом тебя позовут на кофе.","Одна твоя фраза станет для кого-то поводом решиться на новую роль.","В соседнем управлении найдётся человек, который уже собрал ту самую табличку.","Тебе напишут «Помнишь наш разговор весной?» и расскажут очень хорошую новость.","В этом году кто-то спросит, как ты, и спокойно дождётся длинного ответа.","Ты наконец узнаешь, что случилось после разговора, о котором до сих пор иногда думаешь.","Вместо очередного созвона тебя ждёт прогулка с человеком, по которому ты соскучилась.","Один неудобный вопрос сэкономит команде целый месяц работы.","Тебе пришлют скриншот со словами «Смотри, сработало!».","Новая традиция команды начнётся с твоей шутки в чате.","В 2027-м у тебя будет наставник, который пока думает, что учится у тебя.","Одна встреча закончится на двадцать минут раньше. Кофе всё ещё будет горячим.","Ты найдёшь способ уместить сложный процесс на одном стикере.","Один руководитель придёт со словами «У меня есть три варианта». Третий тебе понравится.","Самая полезная идея года придёт за обедом. Рядом окажется тот, кто поможет её воплотить.","Вчерашний новичок сам встретит нового коллегу. И повторит твои слова.","Твоё «давай завтра» однажды окажется лучшим решением дня.","Кто-то сохранит твоё сообщение в избранное и перечитает перед важной встречей.","В нужный момент в чате появится «Я подхвачу, отдыхай». И ты пойдёшь отдыхать.","Ты обнаружишь, что дело, которого ты боялась в январе, к лету стало любимым.","В декабре ты вспомнишь одну маленькую победу и поймёшь, с чего начались большие перемены."];
+// Удалите ненужные строки целиком, вместе с запятыми.
+const wishes=[
+"В январе ты услышишь «Я уже поговорил с командой» и на секунду потеряешь дар речи.",
+"Твой любимый вопрос начнут задавать на встречах, куда тебя даже не звали.",
+"В календаре появится свободная пятница. И останется свободной.",
+"Однажды «есть минутка?» и правда займёт минутку. А потом тебя позовут на кофе.",
+"Одна твоя фраза станет для кого-то поводом решиться на новую роль.",
+"В соседнем управлении найдётся человек, который уже собрал ту самую табличку.",
+"Тебе напишут «Помнишь наш разговор весной?» и расскажут очень хорошую новость.",
+"В этом году кто-то спросит, как ты, и спокойно дождётся длинного ответа.",
+"Ты наконец узнаешь, что случилось после разговора, о котором до сих пор иногда думаешь.",
+"Вместо очередного созвона тебя ждёт прогулка с человеком, по которому ты соскучилась.",
+"Один неудобный вопрос сэкономит команде целый месяц работы.",
+"Тебе пришлют скриншот со словами «Смотри, сработало!».",
+"Новая традиция команды начнётся с твоей шутки в чате.",
+"В 2027-м у тебя будет наставник, который пока думает, что учится у тебя.",
+"Одна встреча закончится на двадцать минут раньше. Кофе всё ещё будет горячим.",
+"Ты найдёшь способ уместить сложный процесс на одном стикере.",
+"Один руководитель придёт со словами «У меня есть три варианта». Третий тебе понравится.",
+"Самая полезная идея года придёт за обедом. Рядом окажется тот, кто поможет её воплотить.",
+"Вчерашний новичок сам встретит нового коллегу. И повторит твои слова.",
+"Твоё «давай завтра» однажды окажется лучшим решением дня.",
+"Кто-то сохранит твоё сообщение в избранное и перечитает перед важной встречей.",
+"В нужный момент в чате появится «Я подхвачу, отдыхай». И ты пойдёшь отдыхать.",
+"Ты обнаружишь, что дело, которого ты боялась в январе, к лету стало любимым.",
+"В декабре ты вспомнишь одну маленькую победу и поймёшь, с чего начались большие перемены.",
+"На твой вопрос «А что уже пробовали?» впервые ответят целым списком. С результатами.",
+"Весной у тебя появится любимая дорога домой. Она будет слегка длиннее и пройдёт мимо пекарни.",
+"Кто-то вернётся из отпуска и обнаружит, что всё прекрасно работало без него. Это будешь ты.",
+"Однажды на фразу «Давайте все включим камеры» в кадре появятся три кота и одна собака.",
+"Тебе достанется мандарин без косточек и проект без срочных правок.",
+"За год ты научишься узнавать отличную идею по первым трём словам «А что, если…».",
+"В чате появится «Можно вопрос?». Следом сразу придёт сам вопрос.",
+"Самый сложный разговор весны начнётся с честного «Я волнуюсь». Выдохнете оба.",
+"Знакомство на общей встрече перерастёт в дружбу. Первым общим делом станет поиск вкусного обеда.",
+"Твой отпуск совпадёт с хорошей погодой, дешёвыми билетами и чужим релизом.",
+"В этом году ты купишь красивый блокнот и действительно испишешь его до конца.",
+"Одна пятничная встреча отменится за день до того, как ты собиралась её отменить.",
+"В одной из январских переписок тебя ждёт редкий зверь. Полностью заполненная заявка.",
+"У тебя появится ритуал, благодаря которому понедельник станет любимым днём. Хотя бы до обеда.",
+"Ты услышишь, как два человека спокойно договорятся сами. Тебе останется допить чай.",
+"К лету в вашем чате появится стикер, который заменит три абзаца объяснений.",
+"Однажды ты скажешь «Я подумаю» и дашь себе ровно столько времени, сколько нужно.",
+"На встрече с руководителем вы за пять минут решите вопрос и ещё десять будете смеяться.",
+"В этом году один из твоих советов вернётся к тебе в самый подходящий момент.",
+"В феврале ты найдёшь в кармане пальто деньги. В марте — повод надеть его в другом городе.",
+"У твоего «нет» появится точка. А свободный вечер останется свободным.",
+"Летом тебя ждёт длинный день, короткий созвон и столик на веранде.",
+"Кто-то однажды скажет «Можно, я просто посижу рядом?». Это окажется лучшей поддержкой дня.",
+"К концу года ты научишься считать победой и то, что вовремя перестала делать.",
+"Два самых тихих человека на встрече предложат решение, которое вы потом будете передавать коллегам.",
+"В 2027-м ты найдёшь занятие, ради которого захочется закрывать ноутбук минута в минуту.",
+"Старый документ с названием «финал_точно» наконец-то отправится на заслуженный отдых.",
+"На общем созвоне кто-то озвучит ровно ту мысль, которую ты сейчас печатаешь. Вы подружитесь.",
+"Тебе предложат попробовать новую роль. Ты удивишься, сколько всего уже умеешь.",
+"Коллега из другого города однажды окажется с тобой за одним столиком. Наконец-то без наушников.",
+"Одно большое «спасибо» прилетит за дело, которое ты давно забыла, а другой человек помнит до сих пор.",
+"В твоём календаре появится регулярная встреча с очень приятным человеком. С собой.",
+"Твоё самое удачное выступление начнётся со слов «Я вообще-то без презентации».",
+"Ты узнаешь, что у кого-то в телефоне твоё имя записано с сердечком.",
+"В следующем декабре найдётся фотография, на которой ты смеёшься так, что хочется распечатать.",
+"Под бой курантов ты загадаешь желание, которое сбудется ещё до того, как уберут ёлку.",
+];
 function reveal(){
 if(busy)return;busy=true;opened=false;wish.textContent='';hint.textContent='Снег кружится…';actions.hidden=true;go.hidden=true;clearCard();copy.disabled=false;copy.textContent='Скопировать картинку';
 if(!reduce)orb.animate([{rotate:'0deg'},{rotate:'-7deg'},{rotate:'7deg'},{rotate:'-5deg'},{rotate:'0deg'}],650);
@@ -43,7 +105,7 @@ const save=el('#save'),notice=el('#notice');
 let imageReady,objectURL,version=0;
 function clearCard(){version++;if(objectURL)URL.revokeObjectURL(objectURL);objectURL=null;save.hidden=true;notice.textContent=''}
 async function renderCard(text){
-let a=document.createElement('canvas');a.width=1080;a.height=1350;let g=a.getContext('2d');let bg=g.createLinearGradient(0,0,0,1350);bg.addColorStop(0,'#77091d');bg.addColorStop(.6,'#cf332b');bg.addColorStop(1,'#75081e');g.fillStyle=bg;g.fillRect(0,0,1080,1350);g.strokeStyle='#ffdc96';g.strokeRect(32,32,1016,1286);g.textAlign='center';g.fillStyle='#ffedbd';g.font='34px Georgia';g.fillText('✦    HR   •   2027    ✦',540,120);opened=false;draw();g.drawImage(scene,210,137,660,660);opened=true;draw();g.font='52px Georgia';let lines=[''];for(let w of text.split(' ')){let l=(lines.at(-1)+' '+w).trim();if(g.measureText(l).width>850)lines.push(w);else lines[lines.length-1]=l}lines.forEach((l,i)=>g.fillText(l,540,1005+(i-(lines.length-1)/2)*66));g.fillText('✧',540,1260);return new Promise((ok,no)=>a.toBlob(b=>b?ok(b):no(),'image/png'))}
+let a=document.createElement('canvas');a.width=1080;a.height=1350;let g=a.getContext('2d');let bg=g.createLinearGradient(0,0,0,1350);bg.addColorStop(0,'#77091d');bg.addColorStop(.6,'#cf332b');bg.addColorStop(1,'#75081e');g.fillStyle=bg;g.fillRect(0,0,1080,1350);g.strokeStyle='#ffdc96';g.strokeRect(32,32,1016,1286);g.textAlign='center';g.fillStyle='#ffedbd';g.font='31px Georgia';g.fillText('✦    Группа по сопровождению персонала   •   2027    ✦',540,120);opened=false;draw();g.drawImage(scene,210,137,660,660);opened=true;draw();g.font='52px Georgia';let lines=[''];for(let w of text.split(' ')){let l=(lines.at(-1)+' '+w).trim();if(g.measureText(l).width>850)lines.push(w);else lines[lines.length-1]=l}lines.forEach((l,i)=>g.fillText(l,540,1005+(i-(lines.length-1)/2)*66));g.fillText('✧',540,1260);return new Promise((ok,no)=>a.toBlob(b=>b?ok(b):no(),'image/png'))}
 function prepareCard(text){
  clearCard();
  const id=version;
